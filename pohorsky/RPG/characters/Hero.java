@@ -165,12 +165,7 @@ private Hero(String name, Ancestry ancestry,HeroClass heroClass, int maxHealth, 
         }
     }
     public boolean isAlive(){
-        if(this.health <= 0){
-            return false;
-        }
-        else{
-            return true;
-        }
+        return this.health>0;
     }
 
     public static int getTotalHeroesCreated() {
