@@ -20,7 +20,7 @@ public class Hero {
     private static int totalHeroesCreated = 0;
     //konstruktor
 
-    public Hero(String name, Ancestry ancestry, HeroClass heroClass,int maxHealth, int strength,
+    protected  Hero(String name, Ancestry ancestry, HeroClass heroClass,int maxHealth, int strength,
          int agility, int intelligence, int charisma){
             if(name ==null || name.isEmpty() || name.length() <3){
             System.out.println("Zadáno špatné jméno");
@@ -39,13 +39,14 @@ public class Hero {
             totalHeroesCreated++;
          }
 
-    public Hero(String name, Ancestry ancestry, HeroClass heroClass){
-        this(name,ancestry,heroClass,100,10,5,5,5);
-    }
+    // public Hero(String name, Ancestry ancestry, HeroClass heroClass){
+    //     this(name,ancestry,heroClass,100,10,5,5,5);
+    // }
 
     public Hero(String name, Ancestry ancestry, HeroClass heroClass, int maxHealth){
         this(name,ancestry,heroClass,maxHealth,10,5,5,5);
     }
+
 
     //gettery
     public String getName(){
@@ -144,6 +145,7 @@ public class Hero {
         if (damage <= 0) {
             return;
         } else {
+            //REFACTOR přendat následující validaci do setteru 
             this.health -= damage;
             if (this.health < 0) {
                 this.health = 0;

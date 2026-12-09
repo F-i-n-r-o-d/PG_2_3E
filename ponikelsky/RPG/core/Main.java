@@ -2,17 +2,36 @@ package ponikelsky.RPG.core;
 
 import ponikelsky.RPG.characters.Ancestry;
 import ponikelsky.RPG.characters.Hero;
+import ponikelsky.RPG.characters.Warrior;
+import ponikelsky.RPG.characters.Mage;
+import ponikelsky.RPG.characters.Rogue;
 import ponikelsky.RPG.characters.HeroClass;
 import ponikelsky.RPG.configs.GameConfig;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to the RPG Game!");
         System.out.println("Heroes Created: " + Hero.getTotalHeroesCreated());
         System.out.println("");
-       Hero hero1 = new Hero("Aragorn", Ancestry.HUMAN ,HeroClass.WARRIOR); 
-       //Hero hero2 = new Hero("name", Ancestry.DWARF, HeroClass.CLERIC, 0, 0, 0, 0, 0)
-       //Hero hero3 = new Hero();
+       Hero hero1 = new Warrior("Aragorn", Ancestry.HUMAN);
+       Warrior mirecek = new Warrior("mirecek", Ancestry.DWARF);
+       
+       IO.println(mirecek.getHealth());
+       IO.println(mirecek.getRage());
+       mirecek.takeDamage(15);
+       IO.println(mirecek.getHealth());
+       IO.println(mirecek.getRage());
+       
+       Rogue thief = new Rogue("thief", Ancestry.HUMAN);
+
+       IO.println("-----------------");
+       IO.println(thief.getHealth());
+       IO.println(thief.getIsStealthed());
+       thief.takeDamage(95);
+       IO.println(thief.getHealth());
+       thief.stealth();
+       IO.println(thief.getIsStealthed());
     
     
     System.out.println("Name: " + hero1.getName());
