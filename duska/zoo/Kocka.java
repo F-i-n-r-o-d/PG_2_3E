@@ -1,4 +1,5 @@
-package duska.zoo;
+package zoo;
+
 
 public class Kocka extends Zvire{
     public Kocka() {

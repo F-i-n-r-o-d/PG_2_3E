@@ -1,4 +1,4 @@
-package duska.zoo;
+package zoo;
 
 public class Pes extends Zvire {
     

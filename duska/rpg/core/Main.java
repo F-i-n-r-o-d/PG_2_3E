@@ -1,7 +1,7 @@
 package rpg.core;
 
 import rpg.characters.Hero;
-
+import rpg.utils.*;
 
 
 public class Main {
