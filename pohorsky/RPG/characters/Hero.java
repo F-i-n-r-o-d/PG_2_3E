@@ -18,7 +18,7 @@ public class Hero {
     private int abilityPoints = 0;
     private static int totalHeoresCreated = 0;
 
-private Hero(String name, Ancestry ancestry,HeroClass heroClass, int maxHealth, int strength, int agility, int intelligence, int charisma) {
+protected Hero(String name, Ancestry ancestry,HeroClass heroClass, int maxHealth, int strength, int agility, int intelligence, int charisma) {
     
     if (name.length() < 3) {
         System.out.print("špatné jméno");
@@ -40,15 +40,11 @@ private Hero(String name, Ancestry ancestry,HeroClass heroClass, int maxHealth, 
 }
 
 
+public Hero(String name, Ancestry ancestry, HeroClass heroClass){
+        this(name, ancestry, heroClass, 100, 10, 5, 5, 5);
+    }
 
-    public Hero(String name, Ancestry ancestry, HeroClass heroClass) {
 
-        this(name, ancestry, heroClass, 100,10,5,5,5);
-
-}
-    public Hero(String name, Ancestry ancestry, HeroClass heroClass, int maxHealth) {
-        this(name, ancestry, heroClass, maxHealth, 10, 5, 5, 5);
-}
 
 
 
@@ -162,6 +158,10 @@ private Hero(String name, Ancestry ancestry,HeroClass heroClass, int maxHealth, 
     public void takeDamage(int damage){
         if (damage >= 0){
             this.health -= damage;
+            // REFACTOR: přendat následující vlidaci 
+            if (this.health < 0) {
+                this.health = 0;
+            }
         }
     }
     public boolean isAlive(){

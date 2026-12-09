@@ -21,14 +21,11 @@ public abstract class zvire {
     }
 
 
-
-
-
-public abstract void vydejZvuk() {
-
 }
 
 
-}
+
+
+
 
 

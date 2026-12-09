@@ -10,8 +10,6 @@ public class Main {
 
         zvire[] zoo = {zerik, micka};
 
-        for(zvire zvire : zoo) {
-            zvire.vydejZvuk();
-        }
+        
     }   
 }
