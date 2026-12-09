@@ -18,7 +18,7 @@ public class Hero {
     private int abilityPoints = 0;
     private static int totalHeroesCreated = 0;
 
-    private Hero(String name, Ancestry ancestry,
+    protected Hero(String name, Ancestry ancestry,
             HeroClass heroClass, int maxHealth, int strength, int agility, int intelligence, int charisma) {
         if (name.length() < 3) {
             System.out.print("špatné jméno");
@@ -34,14 +34,6 @@ public class Hero {
         this.charisma = charisma;
 
         totalHeroesCreated++;
-    }
-
-    public Hero(String name, Ancestry ancestry, HeroClass heroClass) {
-        this(name, ancestry, heroClass, 100, 10, 5, 5, 5);
-    }
-
-    public Hero(String name, Ancestry ancestry, HeroClass heroClass, int maxHealth) {
-        this(name, ancestry, heroClass, maxHealth, 10, 5, 5, 5);
     }
 
     public String getName() {
@@ -148,6 +140,8 @@ public class Hero {
             return;
         } else {
             this.health -= damage;
+            // REFACTOR: přendat následující validaci do setteru pro health a odsud volat
+            // ten setter
             if (this.health < 0) {
                 this.health = 0;
             }
