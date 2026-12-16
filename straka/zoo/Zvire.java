@@ -19,5 +19,7 @@ public class Zvire {
         return this.jmeno;
     }
 
-    public abstract void vydejZvuk();   
+    public void vydejZvuk() {
+        IO.println("...");
+    }
 }

@@ -6,7 +6,10 @@ import straka.RPG.characters.HeroClass;
 
 public class Main {
     public static void main(String[] args) {
+        System.out.println(Hero.getTotalHeroesCreated());
         Hero hero = new Hero("Aragorn", Ancestry.HUMAN, HeroClass.WARRIOR);
+        System.out.println(Hero.getTotalHeroesCreated());
+        // GameConfig game = new GameConfig();    Tohle nefunguje, protože konstruktor je private
         System.out.println("Welcome to the RPG game!");
         System.out.println("Hero's name: " + hero.getName());
         System.out.println("Hero's ancestry: " + hero.getAncestry());

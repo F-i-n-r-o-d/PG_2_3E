@@ -12,6 +12,7 @@ public class Main {
 
         Kocka micka = new Kocka();
         
+        Zvire[] zoo = {pepa, zerik, micka};
 
         for (Zvire zvire : zoo) {
             zvire.vydejZvuk();
